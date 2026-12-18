@@ -2,7 +2,7 @@
 
 BEACON is a biologically constrained continuous-time framework for forecasting long-term cognitive decline (MoCA) and multimodal biomarker trajectories in Alzheimer's disease from short, sparse and irregular longitudinal observations. It encodes an early observation window (the first 6 months) into a latent representation and evolves it with hierarchically coupled, stream-specific Neural ODEs that model the amyloid–tau–vascular–neurodegeneration–cognition (**ATVNC**) cascade. A directed coupling graph fixes the pathway topology, direction-aware monotonicity keeps each biomarker stream physiologically plausible, and a bounded readout keeps MoCA in [0, 30].
 
-Training uses **offline privileged distillation**: a bidirectional BiGRU-D *teacher*, which sees each participant's full sequence, supervises a causal GRU-D *student*, which sees only the encoding window. Only the student is used at inference.
+Training uses **offline privileged distillation**: a bidirectional BiGRU-D *teacher*, which sees each participant's full sequence, supervises a GRU-D *student*, which sees only the encoding window. Only the student is used at inference.
 
 
 ## Requirements
@@ -52,7 +52,7 @@ Notes:
 python train.py --data_dir data_path --out_dir output_path
 ```
 
-This trains the BiGRU-D teacher (Phase 1), then distills the causal GRU-D student (Phase 2), and writes to `--out_dir`:
+This trains the previleged BiGRU-D teacher (Phase 1), then distills the GRU-D student (Phase 2), and writes to `--out_dir`:
 
 
 ### Evaluate
